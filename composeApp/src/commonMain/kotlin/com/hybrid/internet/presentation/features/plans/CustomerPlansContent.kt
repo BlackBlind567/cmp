@@ -33,6 +33,8 @@ fun CustomerPlansContent(
     isProcessing: Boolean,
     onRetry: () -> Unit,
     onUpdatePlan: (PlanResponse, Int?, String, Boolean) -> Unit,
+    onTrafficClick: (PlanResponse) -> Unit,
+    onUptimeClick: (PlanResponse) -> Unit,
     onRaiseRequest: (String, String) -> Unit // Naya callback location pass karne ke liye
 ) {
     val isDark = isSystemInDarkTheme()
@@ -67,6 +69,8 @@ fun CustomerPlansContent(
                             // --- Card Click Logic ---
                             CustomerPlanCard(
                                 plan = plan,
+                                onTrafficClick = { onTrafficClick(plan) },
+                                onUptimeClick = { onUptimeClick(plan) },
                                 onManageClick = { selectedPlanForManage = it },
                                 // Card ke kisi bhi hisse par click karne par form khulega
                                 onCardClick = {

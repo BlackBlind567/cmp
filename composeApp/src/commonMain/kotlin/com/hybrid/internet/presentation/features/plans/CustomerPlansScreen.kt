@@ -11,6 +11,7 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.koin.getScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
+import com.hybrid.internet.presentation.features.monitoring.PlanMonitoringScreen
 import com.hybrid.internet.presentation.components.AppScaffold
 import com.hybrid.internet.presentation.features.serviceRequest.add.RaiseServiceRequestScreen
 
@@ -34,6 +35,12 @@ class CustomerPlansScreen : Screen {
                 uiState = uiState,
                 isProcessing = isProcessing,
                 onRetry = { screenModel.loadPlans() },
+                onTrafficClick = { plan -> plan.id?.let {
+                    rootNavigator.push(PlanMonitoringScreen(it, plan.circuitId.orEmpty(), true))
+                } },
+                onUptimeClick = { plan -> plan.id?.let {
+                    rootNavigator.push(PlanMonitoringScreen(it, plan.circuitId.orEmpty(), false))
+                } },
                 onUpdatePlan = { plan, qty, reason, isTerminate ->
                     screenModel.processPlanUpdate(plan, qty, reason, isTerminate)
                 },

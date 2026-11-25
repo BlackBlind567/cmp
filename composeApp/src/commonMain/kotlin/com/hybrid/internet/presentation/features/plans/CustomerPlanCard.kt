@@ -45,6 +45,8 @@ import com.hybrid.internet.presentation.theme.PinkPrimary
 fun CustomerPlanCard(
     plan: PlanResponse,
     onManageClick: (PlanResponse) -> Unit,
+    onTrafficClick: () -> Unit,
+    onUptimeClick: () -> Unit,
     onCardClick: () -> Unit
 ) {
     val isDark = isSystemInDarkTheme()
@@ -127,6 +129,15 @@ fun CustomerPlanCard(
                     Spacer(Modifier.width(8.dp))
                     Text("Manage", style = MaterialTheme.typography.labelLarge)
                 }
+            }
+            Spacer(Modifier.height(12.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                androidx.compose.material3.OutlinedButton(onClick = onTrafficClick,
+                    enabled = plan.id != null && plan.id > 0, modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(horizontal = 8.dp)) { Text("Traffic usage") }
+                androidx.compose.material3.OutlinedButton(onClick = onUptimeClick,
+                    enabled = plan.id != null && plan.id > 0, modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(horizontal = 8.dp)) { Text("Uptime") }
             }
         }
     }

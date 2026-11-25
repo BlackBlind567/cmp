@@ -46,6 +46,8 @@ import com.hybrid.internet.presentation.features.ticketHistory.TicketHistoryScre
 import org.koin.dsl.module
 
 val coreModule = module {
+    single { com.hybrid.internet.domain.repository.plan.PlanMonitoringRepository(get(), get()) }
+    factory { com.hybrid.internet.presentation.features.monitoring.PlanMonitoringScreenModel(get()) }
     single { UiEventBus() }
     // ---- Network ----
     single { TokenProvider(get()) }
