@@ -52,7 +52,7 @@ data class PlanMonitoringScreen(val planId: Int, val circuit: String, val traffi
         val navigator = LocalNavigator.currentOrThrow
         var range by rememberSaveable { mutableStateOf("7d") }
         var hours by rememberSaveable { mutableStateOf(12) }
-        var detailed by rememberSaveable { mutableStateOf(false) }
+        val detailed = false
         var filterOpen by remember { mutableStateOf(false) }
         var detailsExpanded by rememberSaveable { mutableStateOf(false) }
         var activitiesExpanded by rememberSaveable { mutableStateOf(false) }
@@ -107,10 +107,6 @@ data class PlanMonitoringScreen(val planId: Int, val circuit: String, val traffi
                             Text(if (model.loading) "Loading..." else if (trafficMode) "Load graph" else "Refresh")
                         }
                     }
-                    if (trafficMode) FilterChip(selected = detailed, onClick = {
-                        detailed = !detailed
-                        model.loadTraffic(planId, range, detailed)
-                    }, enabled = !model.loading, label = { Text("Detailed graph") })
                 }
                 model.error?.let { error -> item {
                     Surface(color = MaterialTheme.colorScheme.errorContainer, shape = RoundedCornerShape(16.dp)) {

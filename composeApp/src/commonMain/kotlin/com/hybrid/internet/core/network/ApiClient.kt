@@ -7,6 +7,7 @@ import io.ktor.client.plugins.auth.*
 import io.ktor.client.plugins.auth.providers.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.client.plugins.defaultRequest
+import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.logging.*
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
@@ -17,6 +18,9 @@ class ApiClient(
 ) {
 
     val client = HttpClient(provideHttpEngine()) {
+
+        // Allows individual endpoints to override their request timeouts.
+        install(HttpTimeout)
 
         // 🔹 Base URL
         defaultRequest {

@@ -130,14 +130,20 @@ fun CustomerPlanCard(
                     Text("Manage", style = MaterialTheme.typography.labelLarge)
                 }
             }
-            Spacer(Modifier.height(12.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                androidx.compose.material3.OutlinedButton(onClick = onTrafficClick,
-                    enabled = plan.id != null && plan.id > 0, modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(horizontal = 8.dp)) { Text("Traffic usage") }
-                androidx.compose.material3.OutlinedButton(onClick = onUptimeClick,
-                    enabled = plan.id != null && plan.id > 0, modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(horizontal = 8.dp)) { Text("Uptime") }
+            if (plan.hasTrafficGraph || plan.hasUptimeMonitor) {
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (plan.hasTrafficGraph) {
+                        androidx.compose.material3.OutlinedButton(onClick = onTrafficClick,
+                            enabled = plan.id != null && plan.id > 0, modifier = Modifier.weight(1f),
+                            contentPadding = PaddingValues(horizontal = 8.dp)) { Text("Traffic usage") }
+                    }
+                    if (plan.hasUptimeMonitor) {
+                        androidx.compose.material3.OutlinedButton(onClick = onUptimeClick,
+                            enabled = plan.id != null && plan.id > 0, modifier = Modifier.weight(1f),
+                            contentPadding = PaddingValues(horizontal = 8.dp)) { Text("Uptime") }
+                    }
+                }
             }
         }
     }

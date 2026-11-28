@@ -2,6 +2,8 @@ package com.hybrid.internet.data.model.response
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
 
 @Serializable
 data class PlanResponse(
@@ -39,5 +41,12 @@ data class PlanResponse(
 
     @SerialName("start_date") val startDate: String? = null,
     @SerialName("end_date") val endDate: String? = null,
-    val status: Int? = null
-)
+    val status: Int? = null,
+    @SerialName("uptime_tag") val uptimeTag: JsonElement? = null,
+    @SerialName("grafana_id") val grafanaId: JsonElement? = null
+) {
+    val hasUptimeMonitor: Boolean
+        get() = uptimeTag != null && uptimeTag != JsonNull
+    val hasTrafficGraph: Boolean
+        get() = grafanaId != null && grafanaId != JsonNull
+}
